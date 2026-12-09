@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="此泽（being221）的个人主页 — 靠 vibe coding 边做边学，已做出十几个上线项目，正在寻找新的方向，喜欢历史和哲学。" />
+<link rel="icon" href="data:," />
+<title>此泽 · 个人主页</title>
+<script>
+  // 在首帧渲染前定好主题，避免深浅色闪烁：优先用上次手动选的，没有就跟随系统
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("cize-theme"); } catch (e) {}
+    var theme = (saved === "light" || saved === "dark")
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f8faf9;
+    --surface:#ffffff;
+    --surface-2:#eef3f1;
+    --ink:#17201b;
+    --muted:#57665e;
+    --faint:#8a968f;
+    --line:#dce4df;
+    --line-strong:#c8d4cd;
+    --accent:#0c6b5a;
+    --accent-ink:#084c40;
+    --accent-soft:#e2efeb;
+    --on-accent:#ffffff;
+    --tag-bg:#edf2f0;
+    --tag-ink:#33433b;
+    --shadow:0 1px 2px rgba(18,32,26,.04), 0 10px 30px -18px rgba(18,32,26,.22);
+    --shadow-hover:0 2px 4px rgba(18,32,26,.05), 0 18px 38px -18px rgba(18,32,26,.28);
+    --bottom-padding:0px;
+  }
+  /* 深色：手动切换（data-theme="dark"）优先；没手动选时跟随系统 */
+  :root[data-theme="dark"]{
+    --bg:#0f1211;
+    --surface:#161a18;
+    --surface-2:#1c2220;
+    --ink:#e9edea;
+    --muted:#a3b0a8;
+    --faint:#7e8c84;
+    --line:#28302c;
+    --line-strong:#35403b;
+    --accent:#62c7b2;
+    --accent-ink:#8fdccb;
+    --accent-soft:#17302a;
+    --on-accent:#0b1512;
+    --tag-bg:#212825;
+    --tag-ink:#c6d2cb;
+    --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 30px -18px rgba(0,0,0,.6);
+    --shadow-hover:0 2px 4px rgba(0,0,0,.3), 0 18px 38px -18px rgba(0,0,0,.7);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme]){
+      --bg:#0f1211;
+      --surface:#161a18;
+      --surface-2:#1c2220;
+      --ink:#e9edea;
+      --muted:#a3b0a8;
+      --faint:#7e8c84;
+      --line:#28302c;
+      --line-strong:#35403b;
+      --accent:#62c7b2;
+      --accent-ink:#8fdccb;
+      --accent-soft:#17302a;
+      --on-accent:#0b1512;
+      --tag-bg:#212825;
+      --tag-ink:#c6d2cb;
+      --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 30px -18px rgba(0,0,0,.6);
+      --shadow-hover:0 2px 4px rgba(0,0,0,.3), 0 18px 38px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    transition:background-color .3s ease, color .3s ease;
+    font-family:"Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent-soft);color:var(--accent-ink)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+  /* ---------- 顶部导航（吸顶） ---------- */
+  .topnav{
+    position:sticky;top:0;z-index:60;
+    margin:0 -24px;padding:12px 24px 10px;
+    background:var(--bg);background:color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    transition:background-color .3s ease, border-color .3s ease;
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .topnav .brand{font-family:"Noto Serif SC", serif;font-weight:900;font-size:19px;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+  .topnav .brand span{color:var(--accent);font-family:"Noto Sans SC",sans-serif;font-weight:500;font-size:13px;margin-left:8px;letter-spacing:.04em}
+  .nav-tools{display:flex;align-items:center;gap:10px;flex:none}
+  .clock{
+    font-size:12.5px;color:var(--faint);letter-spacing:.03em;line-height:1.45;text-align:right;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .clock .ctime{color:var(--muted);font-weight:700}
+  .theme-toggle{
+    display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    transition:border-color .18s ease, background-color .3s ease, color .3s ease, transform .18s ease;
+  }
+  .theme-toggle:hover{border-color:var(--accent)}
+  .theme-toggle:active{transform:scale(.96)}
+  .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .theme-toggle svg{width:16px;height:16px;flex:none;color:var(--accent)}
+  .topnav nav{display:flex;gap:2px;flex-wrap:wrap;margin-top:8px}
+  .topnav nav a{
+    color:var(--muted);font-size:14px;padding:8px 11px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;
+    transition:color .18s ease, background .18s ease;
+  }
+  .topnav nav a:hover{color:var(--ink);text-decoration:none;background:var(--surface-2)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 44px;border-bottom:1px solid var(--line)}
+  .hero .handle{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.09em;margin:0 0 18px;
+  }
+  .hero .handle::before{content:"";width:22px;height:1px;background:var(--accent);display:inline-block}
+  .hero h1{
+    font-family:"Noto Serif SC", serif;font-weight:900;
+    font-size:clamp(38px, 7vw, 58px);line-height:1.18;margin:0 0 22px;letter-spacing:.01em;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lead{font-size:17.5px;color:var(--muted);max-width:660px;margin:0 0 14px;line-height:1.85}
+  .hero .lead strong{color:var(--ink);font-weight:700}
+  .hero .sub{font-size:15px;color:var(--faint);max-width:660px;margin:0 0 30px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;
+    font-size:15px;font-weight:700;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+    transition:border-color .18s ease, background .18s ease, transform .18s ease, opacity .18s ease;
+  }
+  .btn:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:var(--shadow)}
+  .btn.primary:hover{opacity:.93}
+
+  .now{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:40px;box-shadow:var(--shadow);
+  }
+  .now div{background:var(--surface);padding:18px 20px}
+  .now dt{font-size:12px;color:var(--accent);letter-spacing:.07em;margin:0 0 5px;font-weight:700}
+  .now dd{margin:0;font-size:15.5px;font-weight:700;line-height:1.5}
+  .now dd small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.6}
+
+  /* ---------- 通用区块 ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+  .sec-head .no{font-family:"Noto Serif SC",serif;font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+  .sec-head h2{font-family:"Noto Serif SC", serif;font-size:27px;font-weight:900;margin:0;letter-spacing:.01em}
+  .sec-head p{margin:0;color:var(--faint);font-size:14px}
+  .sec-intro{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:640px}
+
+  /* ---------- 项目 ---------- */
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:28px 28px 24px;margin-bottom:16px;box-shadow:var(--shadow);
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .project:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
+  .project-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .project h3{font-size:20px;margin:0;line-height:1.4}
+  .project h3 .en{color:var(--faint);font-weight:500;font-size:14px;margin-left:8px}
+  .badge{
+    flex:none;font-size:12px;font-weight:700;color:var(--muted);background:var(--tag-bg);
+    padding:4px 11px;border-radius:999px;letter-spacing:.03em;
+  }
+  .project .tagline{color:var(--accent);font-weight:700;font-size:15px;margin:7px 0 9px}
+  .project p.desc{color:var(--muted);font-size:15px;margin:0 0 16px;max-width:680px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .tags li{font-size:13px;background:var(--tag-bg);color:var(--tag-ink);padding:4px 11px;border-radius:999px;line-height:1.5}
+  .project .plink{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:700;min-height:36px}
+  .project.featured{border-color:var(--accent);background:linear-gradient(180deg, var(--accent-soft), var(--surface) 68%)}
+  .project .apps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+  .project .apps li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;color:var(--muted);line-height:1.65}
+  .project .apps b{color:var(--ink);font-size:14.5px;white-space:nowrap}
+  .project .apps .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transform:translateY(3px)}
+  .project .eval{font-size:13.5px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:10px 14px;margin:0 0 16px;line-height:1.7}
+  .project .eval strong{color:var(--ink)}
+  .project.pending{background:transparent;border-style:dashed;box-shadow:none}
+  .project.pending:hover{transform:none;box-shadow:none}
+  .project.pending h3{color:var(--muted);font-size:17px}
+  .project.pending p.desc{margin-bottom:0}
+  .pending-note{display:inline-block;margin-top:12px;font-size:13px;color:var(--faint);border:1px dashed var(--line-strong);border-radius:8px;padding:4px 10px}
+
+  /* ---------- 技能 ---------- */
+  .skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 26px 12px;box-shadow:var(--shadow)}
+  .skill-group h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+  .dot.dim{background:var(--faint)}
+  .skill-group .gdesc{color:var(--faint);font-size:13px;margin:0 0 14px}
+  .skill-group ul{list-style:none;margin:0;padding:0}
+  .skill-group li{padding:11px 0;border-top:1px solid var(--line)}
+  .skill-group li:first-of-type{border-top:none}
+  .skill-group .sname{font-weight:700;font-size:15px;line-height:1.5}
+  .skill-group .sdetail{color:var(--muted);font-size:13.5px;line-height:1.6}
+
+  /* ---------- 关于 ---------- */
+  .about{background:var(--surface-2);border-radius:18px;padding:28px;margin-bottom:16px}
+  .about p{margin:0 0 12px;font-size:15.5px;color:var(--ink)}
+  .about p:last-child{margin-bottom:0}
+  .about .muted{color:var(--muted)}
+  .about strong{font-family:"Noto Serif SC", serif}
+
+  /* ---------- 名言 ---------- */
+  .quote-card{
+    position:relative;overflow:hidden;cursor:pointer;text-align:left;width:100%;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:34px 32px 26px;font:inherit;color:inherit;
+    transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .quote-card:hover{border-color:var(--accent);box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+  .quote-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .quote-mark{font-family:"Noto Serif SC",serif;font-size:52px;line-height:.6;color:var(--accent);opacity:.28;display:block;margin-bottom:18px}
+  .quote-body{transition:opacity .22s ease, transform .22s ease}
+  .quote-body.is-fading{opacity:0;transform:translateY(6px)}
+  .quote-text{font-family:"Noto Serif SC",serif;font-size:clamp(20px,3.6vw,25px);font-weight:700;line-height:1.65;margin:0 0 14px;color:var(--ink)}
+  .quote-from{color:var(--accent);font-size:14px;font-weight:700;margin:0;letter-spacing:.02em}
+  .quote-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+  .quote-next{
+    display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 16px;border-radius:999px;
+    border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .quote-next:hover{opacity:.9}
+  .quote-next:active{transform:scale(.97)}
+  .quote-next svg{width:16px;height:16px;flex:none}
+  .quote-tech{font-size:12px;color:var(--faint);letter-spacing:.02em}
+
+  section{scroll-margin-top:96px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:26px 28px 22px;
+    transition:background-color .3s ease, border-color .3s ease, box-shadow .22s ease;
+  }
+  .mini-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 15px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    transition:border-color .18s ease, background-color .3s ease, opacity .18s ease, transform .18s ease;
+  }
+  .mini-btn:hover{border-color:var(--accent)}
+  .mini-btn:active{transform:scale(.97)}
+  .mini-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .mini-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .mini-btn.primary:hover{opacity:.92}
+  .mini-btn.ghost{border-color:transparent;color:var(--muted);background:transparent}
+  .mini-btn.ghost:hover{color:var(--ink);border-color:var(--line-strong)}
+  .local-note{font-size:12.5px;color:var(--faint);margin:14px 0 0;line-height:1.65}
+  .save-status{font-size:13px;color:var(--accent);font-weight:700;min-height:1.6em;margin:10px 0 0;opacity:0;transition:opacity .25s ease}
+  .save-status.show{opacity:1}
+
+  /* ---------- 随笔 ---------- */
+  .note-text{font-size:15.5px;line-height:1.9;margin:0;white-space:pre-wrap;word-break:break-word}
+  .note-text .sig{display:block;margin-top:10px;color:var(--faint);font-size:13.5px}
+  .note-editor{
+    width:100%;min-height:150px;resize:vertical;
+    font:inherit;font-size:15.5px;line-height:1.85;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;
+    transition:border-color .18s ease, background-color .3s ease;
+  }
+  .note-editor:focus{outline:none;border-color:var(--accent)}
+  .note-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+  .note-actions .spacer{flex:1}
+
+  /* ---------- 留言板 ---------- */
+  .gb-form{display:grid;gap:12px;margin-bottom:8px}
+  .gb-form label{font-size:13.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+  .gb-input,.gb-textarea{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:11px 14px;
+    transition:border-color .18s ease, background-color .3s ease;
+  }
+  .gb-textarea{min-height:96px;resize:vertical;line-height:1.7}
+  .gb-input:focus,.gb-textarea:focus{outline:none;border-color:var(--accent)}
+  .gb-form .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .gb-form .row .grow{flex:1;min-width:200px}
+  .gb-error{font-size:13px;color:#b3402e;font-weight:700;margin:0;min-height:1.5em}
+  @media (prefers-color-scheme: dark){ .gb-error{color:#f0927e} }
+  :root[data-theme="dark"] .gb-error{color:#f0927e}
+  :root[data-theme="light"] .gb-error{color:#b3402e}
+  .gb-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+  .gb-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px;box-shadow:var(--shadow);
+    transition:background-color .3s ease, border-color .3s ease, opacity .25s ease, transform .25s ease;
+  }
+  .gb-item.enter{animation:gbIn .3s ease}
+  @keyframes gbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .gb-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .gb-name{font-weight:700;font-size:15px}
+  .gb-time{font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .gb-text{margin:6px 0 10px;font-size:15px;color:var(--muted);line-height:1.75;white-space:pre-wrap;word-break:break-word}
+  .gb-del{
+    border:none;background:transparent;color:var(--faint);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    padding:6px 10px;min-height:32px;border-radius:999px;margin-left:-10px;
+    transition:color .18s ease, background .18s ease;
+  }
+  .gb-del:hover{color:#b3402e;background:var(--surface-2)}
+  .gb-empty{
+    border:1px dashed var(--line-strong);border-radius:16px;padding:26px 20px;text-align:center;
+    color:var(--faint);font-size:14.5px;margin-top:18px;
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 44px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .foot .left{color:var(--faint);font-size:13.5px}
+  .foot a.gh{
+    display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px;
+    border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);font-size:14px;font-weight:700;background:var(--surface);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .foot a.gh:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-1px)}
+
+  @media (max-width:640px){
+    html{scroll-padding-top:118px}
+    section{scroll-margin-top:118px}
+    .hero{padding:40px 0 34px}
+    .now{grid-template-columns:1fr}
+    .skill-groups{grid-template-columns:1fr}
+    .project{padding:23px 21px 19px}
+    .card{padding:22px 20px 18px}
+    .quote-card{padding:28px 22px 22px}
+    section{padding:44px 0 4px}
+    .topnav .brand span{display:none}
+    .clock .cdate{display:none}
+    .theme-toggle .tt-label{display:none}
+    .theme-toggle{padding:7px 10px}
+    .sec-head p{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topnav">
+    <div class="nav-row">
+      <div class="brand">此泽<span>being221</span></div>
+      <div class="nav-tools">
+        <time class="clock" id="clock" aria-label="当前日期和时间">
+          <span class="cdate" id="clockDate">—</span>
+          <span class="ctime" id="clockTime">--:--:--</span>
+        </time>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="tt-label" id="themeLabel">深色</span>
+        </button>
+      </div>
+    </div>
+    <nav aria-label="页面导航">
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#about">关于</a>
+      <a href="#notes">随笔</a>
+      <a href="#words">名言</a>
+      <a href="#guestbook">留言</a>
+    </nav>
+  </header>
+
+  <header class="hero">
+    <p class="handle">BEING221 · 四川内江</p>
+    <h1>你好，我是<em>此泽</em>。</h1>
+    <p class="lead">靠 <strong>vibe coding 边做边学</strong>，已经把<strong>十几个项目做到了上线</strong>。现在不押注单一方向，<strong>正在找下一条能走通的路</strong>。</p>
+    <p class="sub">对历史和哲学最有兴趣——做过的项目里，就有一个是冲着春秋战国去的。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects">看我做过什么</a>
+      <a class="btn" href="https://github.com/being221" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <dl class="now">
+      <div>
+        <dt>现在</dt>
+        <dd>vibe coding 做项目<small>正在找新方向，多试、多筛</small></dd>
+      </div>
+      <div>
+        <dt>做法</dt>
+        <dd>边做边学<small>不搞纯理论前置，在真实项目里练</small></dd>
+      </div>
+      <div>
+        <dt>兴趣</dt>
+        <dd>历史和哲学<small>兴趣所在，也融进过项目里</small></dd>
+      </div>
+    </dl>
+  </header>
+
+  <main>
+    <!-- 项目 -->
+    <section id="projects">
+      <div class="sec-head">
+        <span class="no">01</span>
+        <h2>项目</h2>
+        <p>先看做了什么，再看会什么</p>
+      </div>
+      <p class="sec-intro">不吹投入，只列做过什么。能跑、能上线的，才算数。</p>
+
+      <article class="project featured">
+        <div class="project-top">
+          <h3>「规矩」规范知识库智能体</h3>
+          <span class="badge">最新项目 · 已完成</span>
+        </div>
+        <p class="tagline">查规范只认原文：带条文出处、防编造的本地 AI 问答系统</p>
+        <p class="desc">把两本施工规范做成本地私有化的知识库智能体：Dify 用 Docker 部署在本机，模型也全部本地运行（Ollama），数据不出机器。它包含三个能现场演示的应用：</p>
+        <ul class="apps">
+          <li><span class="n">1</span><span><b>规范问答</b> — 收录 GB 50204-2015、GB 50300-2013，回答强制标注规范编号和条文号，库里没有的明确拒答，不编数字。</span></li>
+          <li><span class="n">2</span><span><b>技术交底生成</b> — 工作流先检索规范原文，再生成带条文号的结构化交底文档。</span></li>
+          <li><span class="n">3</span><span><b>混凝土方量速算</b> — 代码节点真算净方量与下单方量，实测 10×8×0.3 → 24.0 / 24.48 m³，与手算一致。</span></li>
+        </ul>
+        <p class="eval">做过 <strong>20 题自测评估</strong>：首轮 34/60，定位出出处混写、召回不到、张冠李戴三类问题；改进一轮后复测 <strong>37/60</strong>，出处混写基本治好，剩余瓶颈判断为 7B 模型的能力上限。防编造底线守住了——20 题没有一题编造数字，答不上来就拒答。</p>
+        <ul class="tags">
+          <li>Dify</li>
+          <li>Docker 私有化部署</li>
+          <li>Ollama</li>
+          <li>qwen2.5:7b</li>
+          <li>bge-m3</li>
+          <li>RAG</li>
+          <li>工作流</li>
+          <li>工具调用</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <h3>history-rag</h3>
+          <span class="badge">探索项目 · 已告一段落</span>
+        </div>
+        <p class="tagline">春秋战国历史问答 RAG</p>
+        <p class="desc">一次把兴趣做成产品的尝试：把春秋战国史料做成可提问的问答系统——先用 Embedding 和向量搜索检索出相关片段，再让大模型基于片段流式作答，避免凭空编史。它验证了 RAG 这条路走得通，只是我没再继续押注它。</p>
+        <ul class="tags">
+          <li>Next.js</li>
+          <li>TypeScript</li>
+          <li>Vercel AI SDK</li>
+          <li>Embedding</li>
+          <li>向量搜索</li>
+          <li>数据库</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <h3>个人主页<span class="en">being221.github.io</span></h3>
+          <span class="badge">已上线</span>
+        </div>
+        <p class="desc">前端练习项目，也是这个页面的前身。用来练手、整理技能和项目，部署在 GitHub Pages 上。</p>
+        <ul class="tags">
+          <li>前端学习</li>
+          <li>GitHub Pages</li>
+        </ul>
+        <a class="plink" href="https://being221.github.io/" target="_blank" rel="noopener">访问线上版 ↗</a>
+      </article>
+
+      <article class="project pending">
+        <h3>其他上线项目</h3>
+        <p class="desc">其余十几个上线项目，多是 Web 与 AI 方向的练手和验证，清单还没整理完。这里先留个位置，不编名字、不凑数。</p>
+        <span class="pending-note">具体清单待补充，整理后逐个放上来</span>
+      </article>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills">
+      <div class="sec-head">
+        <span class="no">02</span>
+        <h2>技能</h2>
+        <p>分开写，免得看不出重点</p>
+      </div>
+      <p class="sec-intro">一组是项目里反复用的，一组是入门时打的底子。</p>
+
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3><span class="dot"></span>正在用的</h3>
+          <p class="gdesc">做项目时的主力栈：Next.js 全栈 + AI 应用</p>
+          <ul>
+            <li>
+              <div class="sname">React + Next.js</div>
+              <div class="sdetail">App Router / Server Components / Server Actions / API Routes</div>
+            </li>
+            <li>
+              <div class="sname">TypeScript</div>
+              <div class="sdetail">日常开发主力语言</div>
+            </li>
+            <li>
+              <div class="sname">Tailwind CSS</div>
+              <div class="sdetail">页面样式与响应式布局</div>
+            </li>
+            <li>
+              <div class="sname">AI 应用开发</div>
+              <div class="sdetail">Vercel AI SDK / Embedding / 流式输出</div>
+            </li>
+            <li>
+              <div class="sname">数据层</div>
+              <div class="sdetail">SQLite + PostgreSQL / Drizzle ORM / 向量搜索</div>
+            </li>
+            <li>
+              <div class="sname">登录与鉴权</div>
+              <div class="sdetail">Auth.js v5 / OAuth / GitHub 登录</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3><span class="dot dim"></span>打基础学过的</h3>
+          <p class="gdesc">入门阶段系统学过的前端基础，现在作为底子在用</p>
+          <ul>
+            <li>
+              <div class="sname">HTML</div>
+              <div class="sdetail">语义化标签与页面结构</div>
+            </li>
+            <li>
+              <div class="sname">CSS</div>
+              <div class="sdetail">Flexbox / Grid / 动画 / 媒体查询</div>
+            </li>
+            <li>
+              <div class="sname">JavaScript</div>
+              <div class="sdetail">DOM / 事件 / fetch / async-await / 事件委托</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about">
+      <div class="sec-head">
+        <span class="no">03</span>
+        <h2>关于</h2>
+      </div>
+      <div class="about">
+        <p>网名<strong>「此泽」</strong>，英文场景用 <strong>being221</strong>。「此泽」取自海德格尔的「此在」（Dasein），再加一个「泽」字补水——<span class="muted">此在如泽。</span></p>
+        <p class="muted">做事习惯先想后写、简洁优先：在项目里学，在反馈里改。现在的重点不是再堆一个项目，而是想清楚下一步往哪走。</p>
+        <p class="muted">工作之外，读推理 / 悬疑、科幻、历史小说和严肃文学，偶尔玩 Minecraft，也摆弄过贝斯、Blender 和 ComfyUI 绘图工作流。</p>
+      </div>
+    </section>
+
+    <!-- 随笔 -->
+    <section id="notes">
+      <div class="sec-head">
+        <span class="no">04</span>
+        <h2>随笔</h2>
+        <p>随手记，可编辑</p>
+      </div>
+      <p class="sec-intro">想到什么记什么，不求成篇。点「编辑」就能改这一段，写给自己看也行。</p>
+
+      <div class="card">
+        <p class="note-text" id="noteText"></p>
+        <textarea class="note-editor" id="noteEditor" style="display:none" aria-label="编辑随笔内容"></textarea>
+        <p class="save-status" id="noteStatus" role="status"></p>
+        <div class="note-actions">
+          <button class="mini-btn" id="noteEditBtn" type="button">编辑</button>
+          <button class="mini-btn primary" id="noteSaveBtn" type="button" style="display:none">保存</button>
+          <button class="mini-btn" id="noteCancelBtn" type="button" style="display:none">取消</button>
+          <span class="spacer"></span>
+          <button class="mini-btn ghost" id="noteResetBtn" type="button">恢复默认</button>
+        </div>
+        <p class="local-note">随笔保存在你当前浏览器的本地存储里，只在这台设备上有效，不会上传到任何地方。</p>
+      </div>
+    </section>
+
+    <!-- 名言 -->
+    <section id="words">
+      <div class="sec-head">
+        <span class="no">05</span>
+        <h2>留一句</h2>
+        <p>点一下，换一句</p>
+      </div>
+      <p class="sec-intro">挑的都是历史、哲学和学习主题的老话。找方向的时候，偶尔看看。</p>
+
+      <div class="quote-card" id="quoteCard" role="button" tabindex="0" aria-label="点击切换下一句名言">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <div class="quote-body" id="quoteBody">
+          <p class="quote-text" id="quoteText">纸上得来终觉浅，绝知此事要躬行。</p>
+          <p class="quote-from" id="quoteFrom">—— 陆游《冬夜读书示子聿》</p>
+        </div>
+        <div class="quote-foot">
+          <button class="quote-next" id="quoteNext" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            换一句
+          </button>
+          <span class="quote-tech">JavaScript · DOM / 事件 / 洗牌循环 / CSS 过渡</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 留言板 -->
+    <section id="guestbook">
+      <div class="sec-head">
+        <span class="no">06</span>
+        <h2>留言板</h2>
+        <p>路过留个脚印</p>
+      </div>
+      <p class="sec-intro">有话想说就留一句，写完会出现在下面的列表里。</p>
+
+      <div class="card">
+        <form class="gb-form" id="gbForm" novalidate>
+          <div class="row">
+            <div class="grow">
+              <label for="gbName">你的名字</label>
+              <input class="gb-input" id="gbName" type="text" maxlength="30" placeholder="怎么称呼你" autocomplete="name" />
+            </div>
+            <button class="mini-btn primary" type="submit">发表留言</button>
+          </div>
+          <div>
+            <label for="gbText">留言内容</label>
+            <textarea class="gb-textarea" id="gbText" maxlength="500" placeholder="想说的话写在这里"></textarea>
+          </div>
+          <p class="gb-error" id="gbError" role="alert"></p>
+        </form>
+        <p class="local-note">先说清楚：留言只保存在你当前浏览器的本地存储里，不会上传到服务器，别人看不到你写的内容；换一台设备、或者清掉浏览器缓存，留言就没了。</p>
+      </div>
+
+      <div class="gb-empty" id="gbEmpty">还没有留言，来留第一条吧。</div>
+      <ul class="gb-list" id="gbList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div class="left">© 2026 此泽（being221） · 内容会随进展更新</div>
+      <a class="gh" href="https://github.com/being221" target="_blank" rel="noopener">github.com/being221</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  function store(key) {
+    return {
+      get: function () { try { return localStorage.getItem(key); } catch (e) { return null; } },
+      set: function (v) { try { localStorage.setItem(key, v); } catch (e) {} },
+      remove: function () { try { localStorage.removeItem(key); } catch (e) {} }
+    };
+  }
+
+  /* ---------- 主题切换 ---------- */
+  var themeStore = store("cize-theme");
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  var iconSun = document.getElementById("themeIconSun");
+  var iconMoon = document.getElementById("themeIconMoon");
+  var themeLabel = document.getElementById("themeLabel");
+
+  function paintThemeBtn() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    // 按钮显示「点了会切到哪种」：深色时显示太阳+浅色
+    if (iconSun) iconSun.style.display = dark ? "" : "none";
+    if (iconMoon) iconMoon.style.display = dark ? "none" : "";
+    if (themeLabel) themeLabel.textContent = dark ? "浅色" : "深色";
+    if (toggle) toggle.setAttribute("aria-label", dark ? "切换到浅色主题" : "切换到深色主题");
+  }
+  paintThemeBtn();
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeStore.set(next);
+      paintThemeBtn();
+    });
+  }
+  // 没手动选过时，系统主题变了就跟着变
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onSystemChange = function (e) {
+      if (!themeStore.get()) {
+        root.setAttribute("data-theme", e.matches ? "dark" : "light");
+        paintThemeBtn();
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
+  }
+
+  /* ---------- 实时时钟 ---------- */
+  var clockDate = document.getElementById("clockDate");
+  var clockTime = document.getElementById("clockTime");
+  var clockEl = document.getElementById("clock");
+  var weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tickClock() {
+    var now = new Date();
+    var dateStr = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日 " + weekdays[now.getDay()];
+    var timeStr = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+    if (clockDate) clockDate.textContent = dateStr;
+    if (clockTime) clockTime.textContent = timeStr;
+    if (clockEl) clockEl.setAttribute("datetime", now.toISOString());
+  }
+  tickClock();
+  window.setInterval(tickClock, 1000);
+
+  /* ---------- 随笔 ---------- */
+  var DEFAULT_NOTE = "最近在试着把想法先做成能跑的最小版本，再看反馈决定要不要继续。\n\n做得快不算难，难的是判断什么值得一直做下去。先记在这里，慢慢想。";
+  var noteStore = store("cize-note-v1");
+  var noteText = document.getElementById("noteText");
+  var noteEditor = document.getElementById("noteEditor");
+  var noteEditBtn = document.getElementById("noteEditBtn");
+  var noteSaveBtn = document.getElementById("noteSaveBtn");
+  var noteCancelBtn = document.getElementById("noteCancelBtn");
+  var noteResetBtn = document.getElementById("noteResetBtn");
+  var noteStatus = document.getElementById("noteStatus");
+  var statusTimer = null;
+
+  function showStatus(msg) {
+    if (!noteStatus) return;
+    noteStatus.textContent = msg;
+    noteStatus.classList.add("show");
+    if (statusTimer) window.clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(function () { noteStatus.classList.remove("show"); }, 2400);
+  }
+  function currentNote() {
+    var v = noteStore.get();
+    return (v === null || v === "") ? DEFAULT_NOTE : v;
+  }
+  function renderNote() { if (noteText) noteText.textContent = currentNote(); }
+  function setEditing(on) {
+    if (!noteText || !noteEditor) return;
+    noteText.style.display = on ? "none" : "";
+    noteEditor.style.display = on ? "" : "none";
+    if (noteEditBtn) noteEditBtn.style.display = on ? "none" : "";
+    if (noteSaveBtn) noteSaveBtn.style.display = on ? "" : "none";
+    if (noteCancelBtn) noteCancelBtn.style.display = on ? "" : "none";
+    if (noteResetBtn) noteResetBtn.style.display = on ? "none" : "";
+    if (on) { noteEditor.value = currentNote(); noteEditor.focus(); }
+  }
+  renderNote();
+  if (noteEditBtn) noteEditBtn.addEventListener("click", function () { setEditing(true); });
+  if (noteCancelBtn) noteCancelBtn.addEventListener("click", function () { setEditing(false); });
+  if (noteSaveBtn) noteSaveBtn.addEventListener("click", function () {
+    var v = noteEditor.value.replace(/^\s+|\s+$/g, "");
+    if (!v) { showStatus("内容是空的，先写点什么吧。"); return; }
+    noteStore.set(v);
+    setEditing(false);
+    renderNote();
+    showStatus("已保存到这台设备。");
+  });
+  if (noteResetBtn) noteResetBtn.addEventListener("click", function () {
+    noteStore.remove();
+    renderNote();
+    showStatus("已恢复成默认随笔。");
+  });
+
+  /* ---------- 留言板 ---------- */
+  var gbStore = store("cize-guestbook-v1");
+  var gbForm = document.getElementById("gbForm");
+  var gbName = document.getElementById("gbName");
+  var gbText = document.getElementById("gbText");
+  var gbError = document.getElementById("gbError");
+  var gbList = document.getElementById("gbList");
+  var gbEmpty = document.getElementById("gbEmpty");
+
+  function loadMessages() {
+    try {
+      var parsed = JSON.parse(gbStore.get() || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function saveMessages(list) { gbStore.set(JSON.stringify(list)); }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function renderMessages(animateLast) {
+    if (!gbList) return;
+    var list = loadMessages();
+    gbList.innerHTML = "";
+    if (gbEmpty) gbEmpty.style.display = list.length ? "none" : "";
+    list.forEach(function (m, idx) {
+      var li = document.createElement("li");
+      li.className = "gb-item" + (animateLast && idx === 0 ? " enter" : "");
+      var meta = document.createElement("div");
+      meta.className = "gb-meta";
+      var name = document.createElement("span");
+      name.className = "gb-name";
+      name.textContent = m.name;
+      var time = document.createElement("span");
+      time.className = "gb-time";
+      time.textContent = fmtTime(m.time);
+      meta.appendChild(name);
+      meta.appendChild(time);
+      var text = document.createElement("p");
+      text.className = "gb-text";
+      text.textContent = m.text;
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "gb-del";
+      del.textContent = "删除这条";
+      del.setAttribute("aria-label", "删除 " + m.name + " 的留言");
+      del.addEventListener("click", function () {
+        var cur = loadMessages();
+        var next = cur.filter(function (x) { return x.id !== m.id; });
+        saveMessages(next);
+        li.style.opacity = "0";
+        li.style.transform = "translateY(4px)";
+        window.setTimeout(function () { renderMessages(false); }, 220);
+      });
+      li.appendChild(meta);
+      li.appendChild(text);
+      li.appendChild(del);
+      gbList.appendChild(li);
+    });
+  }
+  renderMessages(false);
+  if (gbForm) {
+    gbForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = gbName.value.replace(/^\s+|\s+$/g, "");
+      var text = gbText.value.replace(/^\s+|\s+$/g, "");
+      if (!name) { gbError.textContent = "先填个名字吧。"; gbName.focus(); return; }
+      if (!text) { gbError.textContent = "留言内容还没写。"; gbText.focus(); return; }
+      gbError.textContent = "";
+      var list = loadMessages();
+      list.unshift({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 8), name: name, text: text, time: Date.now() });
+      saveMessages(list);
+      gbText.value = "";
+      renderMessages(true);
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  var quotes = [
+    { text: "纸上得来终觉浅，绝知此事要躬行。", from: "陆游《冬夜读书示子聿》" },
+    { text: "学而不思则罔，思而不学则殆。", from: "《论语·为政》" },
+    { text: "不积跬步，无以至千里；不积小流，无以成江海。", from: "《荀子·劝学》" },
+    { text: "千里之行，始于足下。", from: "《老子》" },
+    { text: "吾生也有涯，而知也无涯。", from: "《庄子·养生主》" },
+    { text: "知之为知之，不知为不知，是知也。", from: "《论语·为政》" },
+    { text: "路漫漫其修远兮，吾将上下而求索。", from: "屈原《离骚》" },
+    { text: "未经审视的人生不值得过。", from: "苏格拉底" },
+    { text: "人不能两次踏入同一条河流。", from: "赫拉克利特" },
+    { text: "历史是过去与现在之间永无休止的对话。", from: "E. H. 卡尔《历史是什么？》" },
+    { text: "温故而知新，可以为师矣。", from: "《论语·为政》" },
+    { text: "三人行，必有我师焉。", from: "《论语·述而》" },
+    { text: "敏而好学，不耻下问。", from: "《论语·公冶长》" },
+    { text: "学而时习之，不亦说乎？", from: "《论语·学而》" },
+    { text: "逝者如斯夫，不舍昼夜。", from: "《论语·子罕》" },
+    { text: "工欲善其事，必先利其器。", from: "《论语·卫灵公》" },
+    { text: "人无远虑，必有近忧。", from: "《论语·卫灵公》" },
+    { text: "己所不欲，勿施于人。", from: "《论语·颜渊》" },
+    { text: "知之者不如好之者，好之者不如乐之者。", from: "《论语·雍也》" },
+    { text: "锲而舍之，朽木不折；锲而不舍，金石可镂。", from: "《荀子·劝学》" },
+    { text: "青，取之于蓝，而青于蓝。", from: "《荀子·劝学》" },
+    { text: "博学之，审问之，慎思之，明辨之，笃行之。", from: "《礼记·中庸》" },
+    { text: "不以规矩，不能成方圆。", from: "《孟子·离娄上》" },
+    { text: "天时不如地利，地利不如人和。", from: "《孟子·公孙丑下》" },
+    { text: "穷则独善其身，达则兼善天下。", from: "《孟子·尽心上》" },
+    { text: "生于忧患，而死于安乐。", from: "《孟子·告子下》" },
+    { text: "尽信书，则不如无书。", from: "《孟子·尽心下》" },
+    { text: "上善若水，水善利万物而不争。", from: "《老子》" },
+    { text: "知人者智，自知者明。", from: "《老子》" },
+    { text: "祸兮福之所倚，福兮祸之所伏。", from: "《老子》" },
+    { text: "见贤思齐焉，见不贤而内自省也。", from: "《论语·里仁》" },
+    { text: "读书破万卷，下笔如有神。", from: "杜甫《奉赠韦左丞丈二十二韵》" },
+    { text: "少壮不努力，老大徒伤悲。", from: "《乐府诗集·长歌行》" },
+    { text: "山重水复疑无路，柳暗花明又一村。", from: "陆游《游山西村》" },
+    { text: "会当凌绝顶，一览众山小。", from: "杜甫《望岳》" },
+    { text: "问渠那得清如许？为有源头活水来。", from: "朱熹《观书有感》" },
+    { text: "非淡泊无以明志，非宁静无以致远。", from: "诸葛亮《诫子书》" },
+    { text: "非学无以广才，非志无以成学。", from: "诸葛亮《诫子书》" },
+    { text: "少年易学老难成，一寸光阴不可轻。", from: "朱熹《偶成》" },
+    { text: "以铜为镜，可以正衣冠；以史为镜，可以知兴替。", from: "《旧唐书·魏征列传》" },
+    { text: "读史使人明智，读诗使人灵秀。", from: "培根《论读书》" },
+    { text: "知识就是力量。", from: "弗朗西斯·培根" },
+    { text: "我思故我在。", from: "笛卡尔《方法谈》" },
+    { text: "认识你自己。", from: "德尔斐神谕" },
+    { text: "人是万物的尺度。", from: "普罗泰戈拉" },
+    { text: "学然后知不足，教然后知困。", from: "《礼记·学记》" },
+    { text: "玉不琢，不成器；人不学，不知道。", from: "《礼记·学记》" },
+    { text: "临渊羡鱼，不如退而结网。", from: "《汉书·董仲舒传》" },
+    { text: "不入虎穴，焉得虎子。", from: "《后汉书·班超传》" },
+    { text: "前事不忘，后事之师。", from: "《战国策·赵策》" },
+    { text: "兼听则明，偏信则暗。", from: "《资治通鉴》" },
+    { text: "由俭入奢易，由奢入俭难。", from: "司马光《训俭示康》" },
+    { text: "天下兴亡，匹夫有责。", from: "顾炎武《日知录》" },
+    { text: "风声雨声读书声，声声入耳；家事国事天下事，事事关心。", from: "顾宪成 · 东林书院楹联" },
+    { text: "不愤不启，不悱不发。", from: "《论语·述而》" },
+    { text: "君子和而不同，小人同而不和。", from: "《论语·子路》" },
+    { text: "学而不厌，诲人不倦。", from: "《论语·述而》" },
+    { text: "欲穷千里目，更上一层楼。", from: "王之涣《登鹳雀楼》" }
+  ];
+
+  var card = document.getElementById("quoteCard");
+  var body = document.getElementById("quoteBody");
+  var textEl = document.getElementById("quoteText");
+  var fromEl = document.getElementById("quoteFrom");
+  var nextBtn = document.getElementById("quoteNext");
+  if (!card || !body || !textEl || !fromEl) return;
+
+  function shuffledOrder() {
+    var arr = [];
+    for (var i = 0; i < quotes.length; i++) arr.push(i);
+    for (var j = arr.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = arr[j];
+      arr[j] = arr[k];
+      arr[k] = tmp;
+    }
+    return arr;
+  }
+
+  // 洗牌循环：一轮内每句只出现一次，轮完再重新洗牌，
+  // 且新一轮的第一句不与上一轮最后一句相同，避免连着撞句。
+  var order = shuffledOrder();
+  // 让首屏与 HTML 里预写的首句保持一致，避免加载时闪换
+  var firstPos = order.indexOf(0);
+  if (firstPos > 0) {
+    var t = order[0];
+    order[0] = order[firstPos];
+    order[firstPos] = t;
+  }
+  var pos = 0;
+  var current = order[0];
+  var switching = false;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function render(index) {
+    textEl.textContent = quotes[index].text;
+    fromEl.textContent = "—— " + quotes[index].from;
+  }
+
+  function advance() {
+    pos++;
+    if (pos >= order.length) {
+      var last = current;
+      order = shuffledOrder();
+      if (order[0] === last && order.length > 1) {
+        var tmp = order[0];
+        order[0] = order[1];
+        order[1] = tmp;
+      }
+      pos = 0;
+    }
+    current = order[pos];
+  }
+
+  function nextQuote() {
+    if (switching || quotes.length < 2) return;
+    if (reduceMotion) {
+      advance();
+      render(current);
+      return;
+    }
+    switching = true;
+    body.classList.add("is-fading");
+    window.setTimeout(function () {
+      advance();
+      render(current);
+      body.classList.remove("is-fading");
+      switching = false;
+    }, 230);
+  }
+
+  card.addEventListener("click", nextQuote);
+  card.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      nextQuote();
+    }
+  });
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      nextQuote();
+    });
+  }
+
+  render(current);
+})();
+</script>
+</body>
+</html>
