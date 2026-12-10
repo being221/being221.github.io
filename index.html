@@ -431,13 +431,13 @@
           <span class="badge">最新项目 · 已完成</span>
         </div>
         <p class="tagline">查规范只认原文：带条文出处、防编造的本地 AI 问答系统</p>
-        <p class="desc">把两本施工规范做成本地私有化的知识库智能体：Dify 用 Docker 部署在本机，模型也全部本地运行（Ollama），数据不出机器。它包含三个能现场演示的应用：</p>
+        <p class="desc">把三本施工规范做成本地私有化的知识库智能体：Dify 用 Docker 部署在本机，模型也全部本地运行（Ollama），数据不出机器。它包含三个能现场演示的应用：</p>
         <ul class="apps">
-          <li><span class="n">1</span><span><b>规范问答</b> — 收录 GB 50204-2015、GB 50300-2013，回答强制标注规范编号和条文号，库里没有的明确拒答，不编数字。</span></li>
+          <li><span class="n">1</span><span><b>规范问答</b> — 收录 GB 50204-2015、GB 50300-2013、GB 50666-2011，回答强制标注规范编号和条文号，库里没有的明确拒答，不编数字。</span></li>
           <li><span class="n">2</span><span><b>技术交底生成</b> — 工作流先检索规范原文，再生成带条文号的结构化交底文档。</span></li>
           <li><span class="n">3</span><span><b>混凝土方量速算</b> — 代码节点真算净方量与下单方量，实测 10×8×0.3 → 24.0 / 24.48 m³，与手算一致。</span></li>
         </ul>
-        <p class="eval">做过 <strong>20 题自测评估</strong>：首轮 34/60，定位出出处混写、召回不到、张冠李戴三类问题；改进一轮后复测 <strong>37/60</strong>，出处混写基本治好，剩余瓶颈判断为 7B 模型的能力上限。防编造底线守住了——20 题没有一题编造数字，答不上来就拒答。</p>
+        <p class="eval">做过 <strong>20 题自测评估</strong>，五轮迭代、每轮只改一个变量：首轮 <strong>34/60</strong>，提示词改进后 <strong>37/60</strong>；换 14B 大模型反而 <strong>36/60</strong>，证明瓶颈在检索召回不在模型大小；改父子分段后 <strong>43/60</strong>；再增补第三本规范 GB 50666，原题 <strong>42/60</strong>、新增专属题 <strong>9/15</strong>——覆盖涨了，串库也加重了。防编造底线始终守住：答不上来就拒答，不编数字。</p>
         <ul class="tags">
           <li>Dify</li>
           <li>Docker 私有化部署</li>
