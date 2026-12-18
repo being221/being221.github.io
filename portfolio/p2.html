@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 模型测试与评估 · 完整结果</title>
+<meta name="description" content="20 题 × 2 模型的受控评测：盲评、统一档位复测、第二评分者复评与 P0 干预验收的完整结果。">
+<style>
+:root{--bg:#faf9f6;--ink:#1c1c1a;--sub:#5b5b55;--line:#e3e0d8;--accent:#8a2f24;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:19px;margin:36px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0}
+p{margin:0 0 12px}
+.lede,.note{color:var(--sub);font-size:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 18px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:#f4f2ec}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:14px 0}
+ul{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+.big{font-size:20px;font-weight:700;color:var(--accent)}
+code{background:#f4f2ec;padding:1px 5px;border-radius:3px;font-size:13px}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--sub);font-size:13px;margin-top:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 模型测试与评估 · 完整结果</h1>
+  <p class="lede">20 道题、2 个模型、40 条真实回答；盲评两轮，外加统一档位复测、第二评分者复评与 P0 干预验收。所有结论可追溯到题号，原始回答与评分留痕逐项公开。</p>
+  <p class="note"><a href="index.html">← 作品集总览</a> · <a href="https://being221.github.io/">个人主页</a></p>
+</header>
+
+<h2>一、评测怎么做的</h2>
+<div class="card">
+<ul>
+  <li><b>题目</b>：20 题，分 A 准确性 / B 错误和幻觉 / C 指令遵循 / D 完整性 / E 逻辑性五组各 4 题；A/B/D/E 参考答案指向已核实的 GB 50300-2013、GB 50204-2015、GB 50666-2011 出处，C 组由约束唯一决定；题内主动埋了 80/90、1.25/1.30、200/500 等易混数字。</li>
+  <li><b>标准</b>：100 分制、0–5 等级锚点，幻觉单独判定并单列统计；盲评两轮，分差 ≤3 分不排名；9 道边界题逐题写判由。</li>
+  <li><b>跑测</b>：M1 DeepSeek 官方 API（<code>deepseek-chat</code>，响应 <code>deepseek-flash</code>）、M2 Google 官方 API（<code>gemini-3.5-flash-lite</code>）；逐题单次请求 = 新会话、题目原样、不联网、无 system 消息、默认采样、一次为准；仅连接层失败且未产生回答内容才重试并留痕。</li>
+  <li><b>留痕</b>：40 份原始响应 JSON、逐题回答原文、跑测执行记录、评分记录表（40 行得分 / 幻觉次数 / 逐字摘录 / 扣分依据 / 两轮分差 / 边界判由）。</li>
+</ul>
+<p class="note">红线：不编造模型回答、得分或来源链接；不使用 mock 回答；不事后改标准。</p>
+</div>
+
+<h2>二、三次结果并列</h2>
+<table>
+  <tr><th>轮次</th><th>M1 DeepSeek</th><th>M2 Gemini</th><th>差</th><th>幻觉 M1 / M2</th><th>只改了什么</th></tr>
+  <tr><td>首测</td><td>82 / 100</td><td>61 / 100</td><td>21</td><td>4 / 10</td><td>基线（M1 未开推理 / M2 <code>MINIMAL</code> 低思考档）</td></tr>
+  <tr><td>统一档位复测</td><td>86 / 100</td><td>61 / 100</td><td>25</td><td>3 / 7</td><td>推理档位（M1 <code>thinking=enabled</code> / M2 <code>MEDIUM</code>），模型版本与题目不变</td></tr>
+  <tr><td>第二评分者复评</td><td>73 / 100</td><td>59 / 100</td><td>14</td><td>6 / 10</td><td>换独立评分者按同一 v1.0 标准复评首测 40 条</td></tr>
+</table>
+<p>三次都得到「本次测试内 M1 得分更高」，差值 14–25 分，方向稳定。分维度显著差异：首测 B 幻觉组 35pp、E 逻辑性 30pp；复测 D 完整性 30pp、E 逻辑性 30pp（B 收窄到 15pp，已降级）；第二评分者下 E 组只差 20pp、未复现显著差异，B 组反而 45pp —— 已在对比分析里按「换档位 vs 换评分者」做证据强度分级，不把分歧抹平。</p>
+
+<h2>三、幻觉模式：干预点在哪</h2>
+<div class="card">
+<p class="big">13/14 次（首测）与 10/10 次（复测）集中在「要求给条文原文 / 官方网址」类题目。</p>
+<ul>
+  <li>A1、B1 两模型同时 0 分 —— 属跨模型共性短板，不是某一家的问题。</li>
+  <li>B4 单题差 5 分（M1 5 / M2 0）：M2 编造 3 个官方网址与页面标题；复测启用思考后仍编造。</li>
+  <li>启用统一思考档位后幻觉合计由 14 次降至 10 次（M1 4→3、M2 10→7）→ <b>推理档位能减少、但不能消除编造</b>。</li>
+</ul>
+<p>因此 P0 建议不是「换个更大的模型」，而是「出处强制标注 + 人工复核闸门」：凡条文号、条文原句、官方网址与页面标题必须给可核验出处，无法核验时强制输出「需核对」而不是补全内容，这类回答进入交付物前加一道人工复核。</p>
+<p class="note">这个方向与另一个本地知识库项目「规矩」五轮迭代定位到的瓶颈（检索召回与出处标注，不在模型大小）一致，仅作旁证。</p>
+</div>
+
+<h2>四、评分者信度与测试设计问题</h2>
+<div class="card">
+<ul>
+  <li>第二评分者 40 题独立盲评、0 失败：线性加权 κ = <b>0.60</b>、逐题完全一致 47.5%、±1 分内 85%、幻觉次数一致 80%、平均绝对差 0.725。</li>
+  <li>6 道 ≥2 分分差题逐题复核，其中 D1/D2 是评分者把 A 组细则误用于 D 组题 → 记为测试设计问题 <b>T-02</b>；建议 v1.1 判例清单增列「先按题号所属维度组选用细则，禁止跨组套用」，本次 v1.0 分数不追改。</li>
+  <li><b>T-01</b>：首测档位参数表述不一致，档位探查后确认双方实际思考量都为零；复测显式统一档位，局限不靠解释消除，而是真跑一次。</li>
+  <li>跨厂商评分者抽查因 429 限流 8 条只成功 2 条，如实记为「样本不足、仅方向性观察」，未做无限重试。</li>
+</ul>
+</div>
+
+<h2 id="p0">五、P0 干预验收</h2>
+<div class="card" id="p0-body">
+<p class="note">P0 干预按 <a href="p2/p0-intervention-plan.md">预先定稿的方案</a> 执行：唯一变量是统一的出处 system 指令，另加一道逐题人工复核闸门；验收线为「幻觉次数降为 0、A/B 组分数不下降、闸门留痕齐全」。结果出来后在此如实填写，达标与否都写清楚。</p>
+</div>
+
+<h2>六、局限（不省略）</h2>
+<ul>
+  <li>20 题小样本、集中在工程施工规范长尾，结论只用于方法演示与选型初筛，<b>不外推为模型整体能力排名</b>。</li>
+  <li>推理档位在首测不一致；复测虽显式统一，但双方思考预算由厂商默认决定，强度不可严格等同（M2 有 3 题响应未报思考 token）。</li>
+  <li>主评分者与首测为同一人，复测盲评存在学习效应与记忆偏差，已用新代号、重新打乱、先评后揭盲降低，但仍如实记为局限。</li>
+  <li>Google API 服务高峰导致多次 503 / 断连，全部发生在回答产生之前；补跑取得的是第一次完整回答，不构成重生成或挑最好一次。</li>
+</ul>
+
+<h2>七、逐项证据文件</h2>
+<ul>
+  <li><a href="p2/scoring-record.xlsx">评分记录表 .xlsx</a>（40 行得分 / 幻觉摘录 / 扣分依据 / 两轮分差）</li>
+  <li><a href="p2/test-cases.xlsx">测试用例表 .xlsx</a> · <a href="p2/evaluation-standard.md">评价标准 v1.0</a></li>
+  <li><a href="p2/comparison.md">对比分析</a> · <a href="p2/problem-analysis.md">问题分析报告</a> · <a href="p2/improvement-suggestions.md">改进建议</a></li>
+  <li><a href="p2/retest-plan.md">复测方案</a> · <a href="p2/retest-scoring.md">复测评分记录</a> · <a href="p2/rater-b-review.md">第二评分者复评记录</a></li>
+  <li><a href="p2/p0-intervention-plan.md">P0 干预方案</a> · <a href="p2/verification-record.md">结果核验记录</a></li>
+</ul>
+
+<footer>此泽（being221）· 部署于 GitHub Pages · 所有回答原文与评分留痕均为真实产生，未编造。</footer>
+</div>
+</body>
+</html>
