@@ -452,6 +452,57 @@
 
       <article class="project">
         <div class="project-top">
+          <h3>AI 办公任务处理系统</h3>
+          <span class="badge">作品集项目 · 已完成</span>
+        </div>
+        <p class="tagline">一批业务资料，拆成统计、报告、汇报三件交付，每一步都自己验数</p>
+        <p class="desc">模拟企业质量部季度任务：收到 180 条复合材料零件质量检验记录（模拟生成数据，不含任何真实企业数据），用 AI 辅助整理信息，产出 Excel 统计表、Word 分析报告、6 页 PPT 汇报三件成品，并保留任务书、提示词、操作过程、工具记录、核验记录与项目总结共 7 类材料。三件成品与核验材料已逐项公开。</p>
+        <ul class="apps">
+          <li><span class="n">1</span><span><b>Excel 统计表</b> — 4 表 2 图、261 个公式；整体缺陷率 6.12%（640 / 10460 件），5 类缺陷件数与占比、按月份与班组的交叉表。口径表写清两个分母和「件数 / 批次数」的区别。</span></li>
+          <li><span class="n">2</span><span><b>Word 分析报告</b> — 结论先行，7 张表、4 条按优先级排序的改进建议；只写数据能支撑的结论，成因推测显式标注，不编数字。</span></li>
+          <li><span class="n">3</span><span><b>PPT 汇报</b> — 6 页、3 张原生可编辑图表，页标题是判断句、结论前置，图表复用 Excel 成品数据，三件成品数字逐项一致。</span></li>
+        </ul>
+        <p class="eval">三步都用<strong>原始 CSV 独立算出的标准答案</strong>逐项验算，不采信任何单一工具的自报结果。第 1 步就发现 Excel 汇总表 <strong>28 个单元格公式锚点错位</strong>，定位到具体坐标后修正重建；第 2 步把口径对齐前置，第 3 步用写入门禁拦下 2 处版式问题。<strong>门禁通过 ≠ 数字正确。</strong>另做了「圆环图不醒目」的改稿：换成横向条形图、去图例、直接标数、风险项单点强调，复验后其余 5 页与数字均未受影响。</p>
+        <ul class="tags">
+          <li>WorkBuddy</li>
+          <li>提示词设计</li>
+          <li>任务拆解</li>
+          <li>Excel</li>
+          <li>Word</li>
+          <li>PPT</li>
+          <li>结果核验</li>
+          <li>数据可视化</li>
+        </ul>
+        <a class="plink" href="https://being221.github.io/portfolio/" target="_blank" rel="noopener">看三件成品与核验记录 ↗</a>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <h3>AI 模型测试与评估</h3>
+          <span class="badge">作品集项目 · 已完成</span>
+        </div>
+        <p class="tagline">20 题 × 2 模型，用盲评、复测和复评把「模型好不好」做成可复核的结论</p>
+        <p class="desc">同一批 20 道题（准确性 / 错误和幻觉 / 指令遵循 / 完整性 / 逻辑性各 4 题），让两个模型在相同题目、逐题新会话、一次为准的条件下真实作答；回答原文逐字留存，隐去模型名做两轮盲评，评分标准 v1.0 全程未改。之后又做了两版追加验证：统一推理档位复测（只改档位一个变量），以及第二评分者按同一标准独立复评 40 题。</p>
+        <ul class="apps">
+          <li><span class="n">1</span><span><b>测试用例与评价标准</b> — 20 题含参考答案与已核实规范出处，主动埋了 80/90、1.25/1.30 等易混数字；100 分制、0–5 等级锚点，幻觉单独判定并单列统计。</span></li>
+          <li><span class="n">2</span><span><b>真实跑测与盲评</b> — 40 条回答全部由官方 API 真实产生，逐题留原文、跑测条件与原始响应；两轮盲评给出得分、幻觉逐字摘录、扣分依据与边界判由，首测 82 / 61、幻觉 4 / 10。</span></li>
+          <li><span class="n">3</span><span><b>对比 / 报告 / 建议 + 两版复验</b> — 统一档位复测 86 / 61、第二评分者 κ=0.60；幻觉 13/14 次集中在「要原文 / 要官网」的题，据此给出 P0「出处强制标注 + 人工复核闸门」建议并按方案做干预验收。</span></li>
+        </ul>
+        <p class="eval">不编造模型回答、得分或来源链接。三次结果方向一致（差 14–25 分），但换评分者后 <strong>E 组显著差异未复现</strong>，已按证据强度降级；首测档位不一致、20 题小样本、同厂商评分者偏向都写进局限，<strong>结论只用于本次测试，不外推为模型整体能力排名</strong>。</p>
+        <ul class="tags">
+          <li>评测设计</li>
+          <li>盲评</li>
+          <li>幻觉判定</li>
+          <li>评分者信度</li>
+          <li>结果核验</li>
+          <li>DeepSeek</li>
+          <li>Gemini</li>
+        </ul>
+        <a class="plink" href="https://being221.github.io/portfolio/p2.html" target="_blank" rel="noopener">看完整结果与逐项证据 ↗</a>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
           <h3>history-rag</h3>
           <span class="badge">探索项目 · 已告一段落</span>
         </div>
