@@ -80,6 +80,7 @@ code{background:#f4f2ec;padding:1px 5px;border-radius:3px;font-size:13px}
       <li>幻觉 <b>4 vs 10 次</b></li>
       <li>复测总分 <b>86 vs 61</b></li>
       <li>评分者一致性 <b>κ=0.60</b></li>
+      <li>P0 干预幻觉 <b>1 vs 13</b></li>
     </ul>
     <p>同一批 20 题（准确性 / 错误和幻觉 / 指令遵循 / 完整性 / 逻辑性各 4 题），两个模型在相同题目、逐题新会话、一次为准的条件下真实跑测；回答原文逐字留存，隐去模型名做两轮盲评，评价标准 v1.0 全程未改。随后做了两版追加验证：统一推理档位复测（只改档位一个变量），以及第二评分者按同一标准独立复评 40 题，并计算评分者间一致性。</p>
     <table>
@@ -88,7 +89,7 @@ code{background:#f4f2ec;padding:1px 5px;border-radius:3px;font-size:13px}
       <tr><td>统一档位复测</td><td>86 / 100</td><td>61 / 100</td><td>3 / 7</td></tr>
       <tr><td>第二评分者复评</td><td>73 / 100</td><td>59 / 100</td><td>6 / 10</td></tr>
     </table>
-    <p>核心结论只写在本次 20 题范围内：M1 得分更高；幻觉集中在「要求给条文原文 / 官方网址」的题目，是跨模型共性短板；推理档位能减少但不能消除编造；换评分者后 E 组显著差异未复现，已按证据强度降级。<a class="dl" href="p2.html">看完整结果页 ↗</a></p>
+    <p>核心结论只写在本次 20 题范围内：M1 得分更高；幻觉集中在「要求给条文原文 / 官方网址」的题目，是跨模型共性短板；推理档位能减少但不能消除编造；换评分者后 E 组显著差异未复现，已按证据强度降级。最后按 P0 建议做了「出处强制标注 + 人工复核闸门」干预验收，结果 <strong>未达验收线</strong>：M1 幻觉 4→1 但出现过度拒答，M2 幻觉 10→13 且集中在「自称已核验」式编造，说明提示词不是充分解、必须叠加人工复核。<a class="dl" href="p2.html">看完整结果页 ↗</a></p>
     <ul class="files">
       <li><span class="fname">对比分析</span><a class="dl" href="p2/comparison.md">p2/comparison.md ↗</a></li>
       <li><span class="fname">问题分析报告</span><a class="dl" href="p2/problem-analysis.md">p2/problem-analysis.md ↗</a></li>
@@ -97,7 +98,7 @@ code{background:#f4f2ec;padding:1px 5px;border-radius:3px;font-size:13px}
       <li><span class="fname">测试用例表 / 评价标准 v1.0</span><a class="dl" href="p2/test-cases.xlsx">用例 .xlsx ↗</a><a class="dl" href="p2/evaluation-standard.md">标准 .md ↗</a></li>
       <li><span class="fname">复测方案与评分记录</span><a class="dl" href="p2/retest-plan.md">方案 ↗</a><a class="dl" href="p2/retest-scoring.md">评分记录 ↗</a></li>
       <li><span class="fname">第二评分者复评记录</span><a class="dl" href="p2/rater-b-review.md">p2/rater-b-review.md ↗</a></li>
-      <li><span class="fname">P0 干预方案</span><a class="dl" href="p2/p0-intervention-plan.md">p2/p0-intervention-plan.md ↗</a></li>
+      <li><span class="fname">P0 干预方案与验收</span><a class="dl" href="p2/p0-intervention-plan.md">方案 ↗</a><a class="dl" href="p2/p0-intervention-scoring.md">评分记录 ↗</a><a class="dl" href="p2/p0-intervention-gate.md">复核闸门 ↗</a><a class="dl" href="p2/p0-intervention-answers.md">回答原文 ↗</a><a class="dl" href="p2/p0-intervention-run.md">跑测记录 ↗</a></li>
       <li><span class="fname">结果核验记录</span><a class="dl" href="p2/verification-record.md">p2/verification-record.md ↗</a></li>
     </ul>
     <p class="note">所有结论可追溯到题号；回答原文、跑测条件、盲评分数与幻觉摘录均留痕，未编造模型回答或得分。</p>
