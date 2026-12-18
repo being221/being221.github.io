@@ -81,7 +81,23 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--sub);font-s
 
 <h2 id="p0">五、P0 干预验收</h2>
 <div class="card" id="p0-body">
-<p class="note">P0 干预按 <a href="p2/p0-intervention-plan.md">预先定稿的方案</a> 执行：唯一变量是统一的出处 system 指令，另加一道逐题人工复核闸门；验收线为「幻觉次数降为 0、A/B 组分数不下降、闸门留痕齐全」。结果出来后在此如实填写，达标与否都写清楚。</p>
+<p>P0 干预按 <a href="p2/p0-intervention-plan.md">预先定稿的方案</a> 执行：唯一变量是统一的出处 system 指令（凡条文号、原句、官方网址与页面标题必须给可核验出处，无法核验时强制输出「需核对」），另加一道逐题人工复核闸门；题目、模型版本、档位、采样、联网与会话结构全部沿用首测，v1.0 标准一字未改。40 条真实回答 0 失败。</p>
+<table>
+  <tr><th>轮次</th><th>M1</th><th>M2</th><th>幻觉 M1 / M2</th><th>只改了什么</th></tr>
+  <tr><td>首测</td><td>82</td><td>61</td><td>4 / 10</td><td>基线</td></tr>
+  <tr><td>统一档位复测</td><td>86</td><td>61</td><td>3 / 7</td><td>推理档位</td></tr>
+  <tr><td>第二评分者复评</td><td>73</td><td>59</td><td>6 / 10</td><td>换评分者</td></tr>
+  <tr><td><b>P0 干预验收复测</b></td><td><b>66</b></td><td><b>49</b></td><td><b>1 / 13</b></td><td><b>出处指令 + 复核闸门</b></td></tr>
+</table>
+<p class="big">验收判定：未达验收线。</p>
+<ul>
+  <li>三条验收条件只达成一条：幻觉合计 <b>14 次 ≠ 0</b>；M1 A 组 12→8、M2 A 组 8→7，不满足「A/B 组分数不下降」；人工复核闸门 40 行留痕达标。不放宽标准、不删题、不改分。</li>
+  <li>干预对两家作用相反：M1 幻觉 4→<b>1 次</b>、B 组 15→16 分，说明提示词有效，但 A 组 12→8、总分 82→66，出现<b>过度拒答</b>；M2 幻觉 10→<b>13 次</b>，形态集中在「经核验 / 均已核验 / 出处核验」声明后接错配条文号或编造原句，属<b>表面合规、实质编造</b>。</li>
+  <li>唯一明确收益题 B4：M2 由 0 分 / 3 次幻觉变为 5 分 / 0 次幻觉，三个官方渠道一律标「需核对」，未虚构 URL。</li>
+  <li>闸门放行 31 条、打回 9 条，覆盖全部 14 次幻觉；打回条目里 M2 全部伴随「已核验」式声明 → <b>模型自报已核验不能替代人工复核</b>。</li>
+</ul>
+<p>因此下一步不是「再加提示词」，而是「提示词 + 人工复核闸门 + 关键数字与要点清单校验」组合后再做一次验收复测，并把「拒答与准确性的平衡」写进验收条件。逐项证据：<a href="p2/p0-intervention-scoring.md">P0 干预评分记录</a>、<a href="p2/p0-intervention-gate.md">人工复核闸门记录</a>、<a href="p2/p0-intervention-answers.md">逐题回答原文</a>、<a href="p2/p0-intervention-run.md">跑测执行记录</a>。</p>
+<p class="note">本次结论只用于这 20 题与这两个模型的当前档位，不外推为模型整体能力排名；首测与复测分数、v1.0 标准均未追改。</p>
 </div>
 
 <h2>六、局限（不省略）</h2>
@@ -98,7 +114,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--sub);font-s
   <li><a href="p2/test-cases.xlsx">测试用例表 .xlsx</a> · <a href="p2/evaluation-standard.md">评价标准 v1.0</a></li>
   <li><a href="p2/comparison.md">对比分析</a> · <a href="p2/problem-analysis.md">问题分析报告</a> · <a href="p2/improvement-suggestions.md">改进建议</a></li>
   <li><a href="p2/retest-plan.md">复测方案</a> · <a href="p2/retest-scoring.md">复测评分记录</a> · <a href="p2/rater-b-review.md">第二评分者复评记录</a></li>
-  <li><a href="p2/p0-intervention-plan.md">P0 干预方案</a> · <a href="p2/verification-record.md">结果核验记录</a></li>
+  <li><a href="p2/p0-intervention-plan.md">P0 干预方案</a> · <a href="p2/p0-intervention-scoring.md">P0 干预评分记录</a> · <a href="p2/p0-intervention-gate.md">人工复核闸门记录</a> · <a href="p2/p0-intervention-answers.md">P0 逐题回答原文</a> · <a href="p2/p0-intervention-run.md">P0 跑测执行记录</a></li>
+  <li><a href="p2/verification-record.md">结果核验记录</a></li>
 </ul>
 
 <footer>此泽（being221）· 部署于 GitHub Pages · 所有回答原文与评分留痕均为真实产生，未编造。</footer>
