@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集 · 此泽（being221）</title>
+<meta name="description" content="两个 AI 应用方向的作品集项目：AI 办公任务处理系统、AI 模型测试与评估。成品与原始证据逐项可下载。">
+<style>
+:root{--bg:#faf9f6;--ink:#1c1c1a;--sub:#5b5b55;--line:#e3e0d8;--accent:#8a2f24;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:40px}
+h1{font-size:30px;margin:0 0 10px;letter-spacing:.5px}
+.lede{color:var(--sub);margin:0;font-size:15px}
+.back{display:inline-block;margin-top:14px;font-size:14px;color:var(--accent);text-decoration:none}
+.back:hover{text-decoration:underline}
+h2{font-size:21px;margin:0 0 6px}
+.no{font-size:12px;color:var(--accent);letter-spacing:2px;font-weight:700}
+.tagline{color:var(--sub);margin:0 0 18px;font-size:15px}
+section{margin-bottom:52px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 28px}
+.metrics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.metrics li{background:#f4f2ec;border-radius:6px;padding:6px 12px;font-size:13px;color:var(--sub)}
+.metrics b{color:var(--ink);font-size:15px}
+ul.files{margin:0;padding:0;list-style:none}
+ul.files li{border-top:1px solid var(--line);padding:11px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+ul.files li:first-child{border-top:0}
+.fname{font-weight:600;min-width:210px}
+a.dl{color:var(--accent);text-decoration:none;font-size:14px;white-space:nowrap}
+a.dl:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--sub);margin:14px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 18px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:#f4f2ec}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--sub);font-size:13px}
+code{background:#f4f2ec;padding:1px 5px;border-radius:3px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>作品集 · AI 应用方向</h1>
+  <p class="lede">两个完整项目：一个把一批业务资料做成三件交付，一个把「模型好不好」做成可复核的评测。成品、原始数据与核验记录逐项公开，数字都能对上。</p>
+  <a class="back" href="https://being221.github.io/">← 返回个人主页</a>
+</header>
+
+<section>
+  <span class="no">01</span>
+  <h2>AI 办公任务处理系统</h2>
+  <p class="tagline">一批资料拆成统计、报告、汇报三件交付，每一步都自己验数</p>
+  <div class="card">
+    <ul class="metrics">
+      <li>原始记录 <b>180 条</b></li>
+      <li>检验数量 <b>10460 件</b></li>
+      <li>缺陷件 <b>640 件</b></li>
+      <li>整体缺陷率 <b>6.12%</b></li>
+      <li>Excel <b>261 个公式</b></li>
+      <li>PPT <b>6 页 3 图</b></li>
+    </ul>
+    <p>模拟企业季度任务：收到 180 条零件质量检验记录（模拟生成数据，不含任何真实企业数据），用 AI 辅助整理，产出 Excel 统计表、Word 分析报告、PPT 汇报三件成品，并保留任务书、提示词、操作过程、工具记录、核验记录与项目总结共 7 类材料。三步都用原始 CSV 独立算出的标准答案逐项验算：第 1 步就发现 Excel 汇总表 28 个单元格公式锚点错位，定位坐标后修正重建；三件成品的关键数字逐项一致。成因推测在报告里显式标注，不编数字。</p>
+    <ul class="files">
+      <li><span class="fname">Excel 统计表</span><a class="dl" href="p1/quality-defect-stats.xlsx">下载 .xlsx ↗</a><span class="note">4 表 2 图：汇总 / 交叉分析 / 明细 / 口径与公式</span></li>
+      <li><span class="fname">Word 分析报告</span><a class="dl" href="p1/quality-defect-report.docx">下载 .docx ↗</a><span class="note">结论先行、7 表 4 条分级建议，附录证据指针指向本页</span></li>
+      <li><span class="fname">PPT 汇报</span><a class="dl" href="p1/quality-defect-slides.pptx">下载 .pptx ↗</a><span class="note">6 页 3 张原生可编辑图表，图表复用 Excel 成品数据</span></li>
+    </ul>
+    <p class="note">核验口径：不采信任何单一工具的自报结果，用独立算出的标准答案逐项比对；门禁通过 ≠ 数字正确。</p>
+  </div>
+</section>
+
+<section>
+  <span class="no">02</span>
+  <h2>AI 模型测试与评估</h2>
+  <p class="tagline">20 道题、2 个模型、盲评两轮，外加统一档位复测与第二评分者复评</p>
+  <div class="card">
+    <ul class="metrics">
+      <li>测试用例 <b>20 题</b></li>
+      <li>真实回答 <b>40 条</b>（首测）</li>
+      <li>盲评总分 <b>82 vs 61</b></li>
+      <li>幻觉 <b>4 vs 10 次</b></li>
+      <li>复测总分 <b>86 vs 61</b></li>
+      <li>评分者一致性 <b>κ=0.60</b></li>
+    </ul>
+    <p>同一批 20 题（准确性 / 错误和幻觉 / 指令遵循 / 完整性 / 逻辑性各 4 题），两个模型在相同题目、逐题新会话、一次为准的条件下真实跑测；回答原文逐字留存，隐去模型名做两轮盲评，评价标准 v1.0 全程未改。随后做了两版追加验证：统一推理档位复测（只改档位一个变量），以及第二评分者按同一标准独立复评 40 题，并计算评分者间一致性。</p>
+    <table>
+      <tr><th>轮次</th><th>M1 DeepSeek</th><th>M2 Gemini</th><th>幻觉次数 M1 / M2</th></tr>
+      <tr><td>首测</td><td>82 / 100</td><td>61 / 100</td><td>4 / 10</td></tr>
+      <tr><td>统一档位复测</td><td>86 / 100</td><td>61 / 100</td><td>3 / 7</td></tr>
+      <tr><td>第二评分者复评</td><td>73 / 100</td><td>59 / 100</td><td>6 / 10</td></tr>
+    </table>
+    <p>核心结论只写在本次 20 题范围内：M1 得分更高；幻觉集中在「要求给条文原文 / 官方网址」的题目，是跨模型共性短板；推理档位能减少但不能消除编造；换评分者后 E 组显著差异未复现，已按证据强度降级。<a class="dl" href="p2.html">看完整结果页 ↗</a></p>
+    <ul class="files">
+      <li><span class="fname">对比分析</span><a class="dl" href="p2/comparison.md">p2/comparison.md ↗</a></li>
+      <li><span class="fname">问题分析报告</span><a class="dl" href="p2/problem-analysis.md">p2/problem-analysis.md ↗</a></li>
+      <li><span class="fname">改进建议</span><a class="dl" href="p2/improvement-suggestions.md">p2/improvement-suggestions.md ↗</a></li>
+      <li><span class="fname">评分记录表（40 题）</span><a class="dl" href="p2/scoring-record.xlsx">p2/scoring-record.xlsx ↗</a></li>
+      <li><span class="fname">测试用例表 / 评价标准 v1.0</span><a class="dl" href="p2/test-cases.xlsx">用例 .xlsx ↗</a><a class="dl" href="p2/evaluation-standard.md">标准 .md ↗</a></li>
+      <li><span class="fname">复测方案与评分记录</span><a class="dl" href="p2/retest-plan.md">方案 ↗</a><a class="dl" href="p2/retest-scoring.md">评分记录 ↗</a></li>
+      <li><span class="fname">第二评分者复评记录</span><a class="dl" href="p2/rater-b-review.md">p2/rater-b-review.md ↗</a></li>
+      <li><span class="fname">P0 干预方案</span><a class="dl" href="p2/p0-intervention-plan.md">p2/p0-intervention-plan.md ↗</a></li>
+      <li><span class="fname">结果核验记录</span><a class="dl" href="p2/verification-record.md">p2/verification-record.md ↗</a></li>
+    </ul>
+    <p class="note">所有结论可追溯到题号；回答原文、跑测条件、盲评分数与幻觉摘录均留痕，未编造模型回答或得分。</p>
+  </div>
+</section>
+
+<footer>
+  <p>此泽（being221）· 作品集页面 · 部署于 GitHub Pages。数据与文档均为学习/作品集用途，模拟数据不含真实企业信息。</p>
+</footer>
+</div>
+</body>
+</html>
